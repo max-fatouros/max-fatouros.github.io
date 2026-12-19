@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Low-pT charm tagging at CMS · Max Fatouros</title>
+  <meta name="description" content="Reducing biases, increasing performance, and improving interpretability of the leading model for quark identification at one of the two large detectors at CERN.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="grid site-header">
+  <a class="name" href="../../">Max Fatouros</a>
+</header>
+
+<aside class="toc" aria-label="Contents">
+  <a class="toc-back" href="../../">← All projects</a>
+  <ol>
+    <li><a href="#the-question">The question</a></li>
+    <li><a href="#interpretability">Interpretability</a></li>
+    <li><a href="#performance">Performance</a></li>
+    <li><a href="#reweighting">Reweighting</a></li>
+  </ol>
+</aside>
+
+<section class="grid article-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#work">Work</a><span>/</span><span aria-current="page">Low-p<sub>T</sub> charm tagging at CMS</span></nav>
+  <div class="kicker">MSc thesis, University of Zürich, PSI, and CERN · 2026 · Machine learning, particle physics, interpretability</div>
+  <h1>Low-p<sub>T</sub> charm tagging at CMS</h1>
+  <p class="dek">Reducing biases, increasing performance, and improving interpretability of the leading model for quark identification at one of the two large detectors at CERN.</p>
+  <p class="prelim">Only a summary of the results is shown as this paper is not yet public.</p>
+</section>
+
+<article class="grid article" id="top">
+
+  <h2 id="the-question">The question</h2>
+  <p>When two protons collide at CERN, they can produce an extremely short-lived quark, which then decays into a spray of tens of final-state particles. The goal is to figure out from these final-state particles which quark produced them.</p>
+  <figure class="fig-page">
+    <img src="../../media/thumbs/jet-types-full.webp" alt="Sketch of the particle sprays (jets) left by different parent particles" loading="lazy">
+    <figcaption>Jets from different parent particles. A charm or bottom jet has a displaced vertex where the heavy hadron decays.</figcaption>
+    <aside class="mg">Drawing by N. Tran, from the <a href="https://cms-opendata-workshop.github.io/workshop2022-lesson-physics-objects/">CMS Open Data Workshop 2022</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</aside>
+  </figure>
+
+  <h2 id="interpretability">Interpretability</h2>
+  <p>To quantify how much each model feature affected its accuracy, I had to modify an existing method to work with the unique transformer architecture of the leading CMS model.</p>
+  <figure class="ba reveal">
+    <div class="frame">
+      <div class="ba-dir">↓ Lower is better</div>
+      <div class="ba-head">Mismatch of the explanations</div>
+      <div class="ba-row"><span>All-zero baseline</span><div class="ba-track"><i style="--w:100.0%"></i></div><b data-v="51">51%</b></div>
+      <div class="ba-row hl"><span class="ba-name"><span>Matched real jets</span> <span class="ba-mine">This work</span></span><div class="ba-track"><i style="--w:17.8%"></i></div><b data-v="9.1">9.1%</b></div>
+      <div class="ba-delta">−82%<small>change</small></div>
+    </div>
+    <figcaption><b>Figure 1.</b> How far off the feature attributions are from accounting for the model’s output.</figcaption>
+    <aside class="mg">CMS Simulation, work in progress.</aside>
+  </figure>
+
+  <h2 id="performance">Performance</h2>
+  <p>Starting from the leading model, I added custom algorithms, new features, and the reweighting work below, resulting in an increase in model performance greater than the two previous versions combined.</p>
+  <figure class="ba reveal">
+    <div class="frame">
+      <div class="ba-dir">↑ Higher is better</div>
+      <div class="ba-head">Error removed at 10–20 GeV, charm versus bottom</div>
+      <div class="ba-row"><span>Last two model versions combined</span><div class="ba-track"><i style="--w:58.4%"></i></div><b data-v="5.2">5.2%</b></div>
+      <div class="ba-row hl"><span class="ba-name"><span>All changes</span> <span class="ba-mine">This work</span></span><div class="ba-track"><i style="--w:100.0%"></i></div><b data-v="8.9">8.9%</b></div>
+      <div class="ba-delta">+71%<small>change</small></div>
+    </div>
+    <figcaption><b>Figure 2.</b> Relative error reduction, defined below. The upgrade across the last two versions (v0 → v2) removed 5.2% of the remaining error; my changes on top of v2 remove 8.9%. Charm versus light: 3.9% → 4.8%.</figcaption>
+    <aside class="mg">CMS Simulation, work in progress.</aside>
+  </figure>
+
+  <div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>relative error reduction</mtext><mo>=</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mtext>new</mtext></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mtext>old</mtext></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mtext>old</mtext></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{relative error reduction} = \frac{\mathrm{AUC}_\text{new}-\mathrm{AUC}_\text{old}}{1-\mathrm{AUC}_\text{old}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">relative error reduction</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">AUC</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">old</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord"><span class="mord mathrm">AUC</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">new</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">AUC</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">old</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+
+  <h2 id="reweighting">Reweighting</h2>
+  <p>Jet datasets are badly imbalanced across classes and kinematics. The usual fix was to resample the data or weight the loss; I instead weighted the model output score. This resulted in better performance and allowed the reweighting scheme to be applied at inference (instead of during training), which makes it much easier and less compute-intensive to apply or modify in the future.</p>
+  <figure class="ba reveal">
+    <div class="frame">
+      <div class="ba-dir">↓ Lower is better</div>
+      <div class="ba-head">Accuracy lost to class balancing (charm versus bottom)</div>
+      <div class="ba-row"><span>Usual method</span><div class="ba-track"><i style="--w:100.0%"></i></div><b data-v="19.2">19.2%</b></div>
+      <div class="ba-row hl"><span class="ba-name"><span>Post-weighting</span> <span class="ba-mine">This work</span></span><div class="ba-track"><i style="--w:14.6%"></i></div><b data-v="2.8">2.8%</b></div>
+      <div class="ba-delta">−85%<small>change</small></div>
+    </div>
+    <figcaption><b>Figure 3.</b> Balancing the classes used to cost 19% more error; post-weighting cuts that to 3%. Extra error relative to the unweighted model, ΔAUC&nbsp;/&nbsp;(1&nbsp;−&nbsp;AUC). Charm versus light: 23% → 12%.</figcaption>
+    <aside class="mg">CMS Simulation, work in progress.</aside>
+  </figure>
+
+</article>
+
+<footer class="grid site-footer">
+  <div><a href="../../">← All projects</a></div>
+  <div>© 2026 Max Fatouros</div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

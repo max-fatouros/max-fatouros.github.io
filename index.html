@@ -1,1 +1,558 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Max Fatouros · Portfolio</title>
+  <meta name="description" content="Max Fatouros: machine learning, particle physics and interpretability.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="grid site-header">
+  <a class="name" href="./">Max Fatouros</a>
+</header>
+
+<aside class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#work">Work</a>
+      <ol>
+      <li><a href="projects/inverse-cellular-automaton/">Inverse cellular automaton</a></li>
+      <li><a href="projects/night-lights-conflict/">Seeing conflict in night-time light</a></li>
+      <li><a href="projects/arich-reconstruction/">Identifying particles from rings of light</a></li>
+      <li><a href="projects/charm-tagging-thesis/">Low-p<sub>T</sub> charm tagging at CMS</a></li>
+      </ol>
+    </li>
+    <li><a href="#gallery">Simulations</a></li>
+  </ol>
+</aside>
+
+<section class="grid hero">
+  <h1>Max Fatouros</h1>
+  <p class="intro">Building systems to augment human understanding through abstraction.</p>
+  <p class="meta" id="contact"><a href="mailto:max.fatouros@gmail.com">max.fatouros@gmail.com</a><br><a href="https://github.com/max-fatouros">github.com/max-fatouros</a><br><a href="https://www.linkedin.com/in/max-fatouros-32358a235/">LinkedIn</a></p>
+  <div class="hero-wave hero-cycle" aria-hidden="true">
+    <img class="slide on" src="media/sims/triple.webp" data-ms="7000" alt="">
+    <video class="slide" src="media/fluids/wing_speed_iso_3d.mp4" muted playsinline preload="auto"></video>
+    <img class="slide" src="media/sims/10-particle.webp" data-ms="30060" alt="">
+    <video class="slide" src="media/fluids/disk.mp4" muted playsinline preload="auto"></video>
+  </div>
+</section>
+
+<section class="grid projects" id="work">
+  <h2 class="section-label">Work</h2>
+
+  <a class="project reveal" href="projects/inverse-cellular-automaton/">
+    <span class="num">01</span>
+    <span class="thumb"><img src="media/thumbs/ca.webp" alt="Animation of an inverse cellular automaton growing row by row from a single cell" loading="lazy"></span>
+    <span class="body">
+      <h3>Inverse cellular automaton</h3>
+      <p>A one-dimensional cellular automaton whose update rule runs in reverse: instead of going from a neighbourhood of size 3 to an output of size 1, it goes from a neighbourhood of size 1 to an output of size 3. Overlapping outputs are integers that add together.</p>
+    </span>
+    <span class="tags"><span class="t-kind">Final project</span><span class="t-year">2024</span><span class="t-topics">Theoretical computer science</span></span>
+  </a>
+
+  <a class="project reveal" href="projects/night-lights-conflict/">
+    <span class="num">02</span>
+    <span class="thumb"><img src="media/thumbs/kyiv.webp" alt="Animation of Kyiv at night from orbit, January to March 2022, dimming after the invasion" loading="lazy"></span>
+    <span class="body">
+      <h3>Seeing conflict in night-time light</h3>
+      <p>Using the lack of city lights at night as a proxy to detect conflict in Ukraine.</p>
+    </span>
+    <span class="tags"><span class="t-kind">Hack4Good</span><span class="t-year">2023</span><span class="t-topics">Satellite data, data pipelines</span></span>
+  </a>
+
+  <a class="project reveal" href="projects/arich-reconstruction/">
+    <span class="num">03</span>
+    <span class="thumb"><img src="media/thumbs/arich.webp" alt="Animation of a Hough transform sweeping trial ring radii over a Cherenkov detector event" loading="lazy"></span>
+    <span class="body">
+      <h3>Identifying particles from rings of light</h3>
+      <p>Determining the identity of a particle from the Cherenkov light it projects onto an array of pixel sensors.</p>
+    </span>
+    <span class="tags"><span class="t-kind">BSc thesis</span><span class="t-year">2023</span><span class="t-topics">Particle physics, machine learning</span></span>
+  </a>
+
+  <a class="project reveal" href="projects/charm-tagging-thesis/">
+    <span class="num">04</span>
+    <span class="thumb"><img src="media/thumbs/jet-types.webp" alt="Sketch of the particle sprays (jets) left by light quarks, gluons, charm or bottom quarks, pileup, W or Z bosons, Higgs bosons and top quarks. Drawing by N. Tran, CMS Open Data Workshop 2022, CC BY 4.0" title="Drawing: N. Tran, CMS Open Data Workshop 2022 (CC BY 4.0)" loading="lazy"></span>
+    <span class="body">
+      <h3>Low-p<sub>T</sub> charm tagging at CMS</h3>
+      <p>Reducing biases, increasing performance, and improving interpretability of the leading model for quark identification at one of the two large detectors at CERN.</p>
+    </span>
+    <span class="tags"><span class="t-kind">MSc thesis</span><span class="t-year">2026</span><span class="t-topics">Machine learning, particle physics, interpretability</span></span>
+  </a>
+
+</section>
+
+<section class="grid projects gallery" id="gallery">
+  <h2 class="section-label">Simulations</h2>
+  <p class="gallery-intro">Fluid flow with the lattice Boltzmann method, in multithreaded Julia, in two and three dimensions (2025). Click a clip to see it larger, with the code that made it.</p>
+  <div class="tiles">
+    <a class="tile reveal" href="#grid-sizes"><video class="lazy-video" src="media/fluids/two_sizes.mp4" poster="media/fluids/two_sizes.jpg" muted loop playsinline preload="none" aria-label="The same Reynolds number on two grid sizes."></video><span class="cap">The same Reynolds number on two grid sizes.</span></a>
+    <a class="tile reveal" href="#wing-angles"><video class="lazy-video" src="media/fluids/wing_angles.mp4" poster="media/fluids/wing_angles.jpg" muted loop playsinline preload="none" aria-label="A wing cross-section at angles of attack of 0, 10, 20 and 30 degrees."></video><span class="cap">A wing cross-section at angles of attack of 0, 10, 20 and 30 degrees.</span></a>
+    <a class="tile reveal" href="#wing-fields"><video class="lazy-video" src="media/fluids/wing_all.mp4" poster="media/fluids/wing_all.jpg" muted loop playsinline preload="none" aria-label="Speed, curl and velocity field around the wing."></video><span class="cap">Speed, curl and velocity field around the wing.</span></a>
+    <a class="tile reveal" href="#wing-3d"><video class="lazy-video" src="media/fluids/wing_speed_3d_20.mp4" poster="media/fluids/wing_speed_3d_20.jpg" muted loop playsinline preload="none" aria-label="A 3D wing imported from a CAD model, at a 20° angle of attack, coloured by flow speed."></video><span class="cap">A 3D wing imported from a CAD model, at a 20° angle of attack, coloured by flow speed.</span></a>
+    <a class="tile reveal" href="#wing-3d-surface"><video class="lazy-video" src="media/fluids/wing_speed_iso_3d.mp4" poster="media/fluids/wing_speed_iso_3d.jpg" muted loop playsinline preload="none" aria-label="The same 3D wing, shown as a surface of equal flow speed."></video><span class="cap">The same 3D wing, shown as a surface of equal flow speed.</span></a>
+  </div>
+  <p class="gallery-intro">Other animations.</p>
+  <div class="tiles pairs">
+    <a class="tile reveal transparent" href="#three-waves"><img src="media/sims/triple.webp" alt="Animated 3D surface of three circular waves interfering" loading="lazy"><span class="cap">Three superimposed waves (2022).</span></a>
+    <a class="tile reveal transparent" href="#ten-particles"><img class="small" src="media/sims/10-particle.webp" alt="Animated molecular dynamics simulation of 10-particle molecules moving in 3D" loading="lazy"><span class="cap">Molecular dynamics of 10-particle molecules, from a computational physics exercise (2025).</span></a>
+    <a class="tile reveal" href="#logo-automaton"><img class="pixel" src="media/sims/logo-automaton.webp" alt="Animated 2D cellular automaton: one rule turns the Media Lab glyph, in place, into the Cyborg Psychology, Multisensory Intelligence and Space Enabled glyphs and back" loading="lazy"><span class="cap">One 2D cellular automaton rule that, starting from the Media Lab glyph alone, turns it in place into the glyphs of Cyborg Psychology, Multisensory Intelligence and Space Enabled, and back (2026). Click for the full rule.</span></a>
+    <a class="tile reveal" href="#snake"><video class="lazy-video" src="media/games/snake.mp4" poster="media/games/snake.jpg" muted loop playsinline preload="none" aria-label="A game of snake played in a terminal: a green snake chases red apples inside a walled board, then the words Game Over."></video><span class="cap">A snake game that runs in the terminal, built as a toy model to learn reinforcement learning with (2022).</span></a>
+  </div>
+</section>
+
+<div class="popup" id="grid-sizes" role="dialog" aria-modal="true" aria-labelledby="grid-sizes-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="grid-sizes-t">The same Reynolds number on two grid sizes.</h3>
+    <div class="popup-media"><video src="media/fluids/two_sizes.mp4" poster="media/fluids/two_sizes.jpg" muted loop playsinline preload="none" controls aria-label="The same Reynolds number on two grid sizes."></video></div>
+    <p class="popup-code-h">The code that made it: <code>workflows.jl</code>, lines 728–797 · <a href="https://github.com/max-fatouros/LatticeBoltzmann/blob/535caf662e38ee2e9fb1c7c07739e41a99ee54df/workflows.jl#L728-L797" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>function animate_two_sizes()
+    fig = Figure()
+    CairoMakie.activate!()
+
+    sims = [
+        single_disk_scene(dimensions=(400, 100)),
+        single_disk_scene(dimensions=(800, 200)),
+    ]
+
+    sim_observables = [
+        Observable(sim)
+        for sim ∈ sims
+    ]
+    axes = [
+        Makie.Axis(fig[i, 1])
+        for i ∈ 1:length(sims)
+    ]
+    for (i, sim) ∈ enumerate(sim_observables)
+        @lift(
+            plot(
+                $sim,
+                Config(:speed; ax=axes[i]),
+            )
+        )
+    end
+
+    for (i, ax) ∈ enumerate(axes)
+        ax.ylabel = L&quot;y $[lx]$&quot;
+        if i == length(axes)
+            ax.xlabel = L&quot;x $[lx]$&quot;
+        else
+            ax.xticklabelsvisible = false
+        end
+        Box(fig[i, 2]; color=:gray90)
+        Label(
+            fig[i, 2],
+            &quot;$(round(Int, get_reynolds_number(sims[i])))&quot;;
+            rotation=pi / 2,
+            tellheight=false,
+        )
+    end
+
+    for i ∈ 1:length(fig.layout.rowsizes)
+        rowsize!(fig.layout, i, Aspect(1, 0.25))
+    end
+
+    resize_to_layout!(fig)
+
+    steps = 30_000
+    show_every = 50
+    prog = Progress(steps ÷ show_every)
+
+    path = joinpath(animations_dir, &quot;two_sizes.mp4&quot;)
+    record(
+        fig,
+        path,
+        1:(steps÷show_every);
+    ) do t
+        next!(prog)
+        for _ ∈ 1:show_every
+            for sim ∈ sim_observables
+                update!(sim[])
+            end
+        end
+        for sim ∈ sim_observables
+            notify(sim)
+        end
+    end
+    return
+end</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="wing-angles" role="dialog" aria-modal="true" aria-labelledby="wing-angles-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="wing-angles-t">A wing cross-section at angles of attack of 0, 10, 20 and 30 degrees.</h3>
+    <div class="popup-media"><video src="media/fluids/wing_angles.mp4" poster="media/fluids/wing_angles.jpg" muted loop playsinline preload="none" controls aria-label="A wing cross-section at angles of attack of 0, 10, 20 and 30 degrees."></video></div>
+    <p class="popup-code-h">The code that made it: <code>workflows.jl</code>, lines 799–875 · <a href="https://github.com/max-fatouros/LatticeBoltzmann/blob/535caf662e38ee2e9fb1c7c07739e41a99ee54df/workflows.jl#L799-L875" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>function animate_wing_angles()
+    fig = Figure()
+    CairoMakie.activate!()
+
+    angles = (
+        0,
+        10,
+        20,
+        30,
+    )
+
+    sims = [
+        wing_scene_2d(; reynolds_number=500, angle=angle)
+        for angle ∈ angles
+    ]
+
+    sim_observables = [
+        Observable(sim)
+        for sim ∈ sims
+    ]
+    axes = [
+        Makie.Axis(fig[i, 1])
+        for i ∈ 1:length(sims)
+    ]
+    for (i, sim) ∈ enumerate(sim_observables)
+        @lift(
+            plot(
+                $sim,
+                Config(:speed; ax=axes[i]),
+            )
+        )
+    end
+
+    for (i, ax) ∈ enumerate(axes)
+        ax.ylabel = L&quot;y $[lx]$&quot;
+        if i == length(axes)
+            ax.xlabel = L&quot;x $[lx]$&quot;
+        else
+            ax.xticklabelsvisible = false
+        end
+        Box(fig[i, 2]; color=:gray90)
+        Label(
+            fig[i, 2],
+            &quot;$(round(Int, angles[i]))&quot;;
+            rotation=pi / 2,
+            tellheight=false,
+        )
+    end
+
+    for i ∈ 1:length(fig.layout.rowsizes)
+        rowsize!(fig.layout, i, Aspect(1, 0.25))
+    end
+
+    resize_to_layout!(fig)
+
+    steps = 30_000
+    show_every = 50
+    prog = Progress(steps ÷ show_every)
+
+    path = joinpath(animations_dir, &quot;wing_angles.mp4&quot;)
+    record(
+        fig,
+        path,
+        1:(steps÷show_every);
+    ) do t
+        next!(prog)
+        for _ ∈ 1:show_every
+            Threads.@threads for sim ∈ sim_observables
+                singlethreaded_update!(sim[])
+            end
+        end
+        for sim ∈ sim_observables
+            notify(sim)
+        end
+    end
+    return
+end</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="wing-fields" role="dialog" aria-modal="true" aria-labelledby="wing-fields-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="wing-fields-t">Speed, curl and velocity field around the wing.</h3>
+    <div class="popup-media"><video src="media/fluids/wing_all.mp4" poster="media/fluids/wing_all.jpg" muted loop playsinline preload="none" controls aria-label="Speed, curl and velocity field around the wing."></video></div>
+    <p class="popup-code-h">The code that made it: <code>workflows.jl</code>, lines 628–648 · <a href="https://github.com/max-fatouros/LatticeBoltzmann/blob/535caf662e38ee2e9fb1c7c07739e41a99ee54df/workflows.jl#L628-L648" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>function animate_all_plots!(sim, filename)
+    path = joinpath(animations_dir, filename)
+    animate!(
+        sim,
+        [
+            Config(:speed);
+            Config(:curl);
+            Config(
+            :velocity;
+            density=0.75,
+            arrow_size=10,
+            maxsteps=100,
+            stepsize=1
+        );;
+        ];
+        steps=15_000,
+        show_every=20,
+        filename=path,
+    )
+    return
+end</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="wing-3d" role="dialog" aria-modal="true" aria-labelledby="wing-3d-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="wing-3d-t">A 3D wing imported from a CAD model, at a 20° angle of attack, coloured by flow speed.</h3>
+    <div class="popup-media"><video src="media/fluids/wing_speed_3d_20.mp4" poster="media/fluids/wing_speed_3d_20.jpg" muted loop playsinline preload="none" controls aria-label="A 3D wing imported from a CAD model, at a 20° angle of attack, coloured by flow speed."></video></div>
+    <p class="popup-code-h">The code that made it: <code>workflows.jl</code>, lines 877–897 (this clip is a run at the default 20°; the code now sets 30°) · <a href="https://github.com/max-fatouros/LatticeBoltzmann/blob/535caf662e38ee2e9fb1c7c07739e41a99ee54df/workflows.jl#L877-L897" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>function animate_wing_3d()
+    sim = wing_scene_3d(angle=30)
+
+    config = () -&gt; Config(:speed)
+    animation_path = joinpath(animations_dir, &quot;wing_speed_3d.mp4&quot;)
+    animate!(
+        sim,
+        config();
+        steps=30_000,
+        show_every=50,
+        filename=animation_path,
+    )
+
+
+
+    figure_path = joinpath(media_dir, &quot;wing_speed_3d.png&quot;)
+    fig = plot(sim, config())
+    typeof(fig)
+    Makie.save(figure_path, fig)
+    return sim
+end</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="wing-3d-surface" role="dialog" aria-modal="true" aria-labelledby="wing-3d-surface-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="wing-3d-surface-t">The same 3D wing, shown as a surface of equal flow speed.</h3>
+    <div class="popup-media"><video src="media/fluids/wing_speed_iso_3d.mp4" poster="media/fluids/wing_speed_iso_3d.jpg" muted loop playsinline preload="none" controls aria-label="The same 3D wing, shown as a surface of equal flow speed."></video></div>
+    <p class="popup-code-h">The code that made it: <code>workflows.jl</code>, lines 899–920 · <a href="https://github.com/max-fatouros/LatticeBoltzmann/blob/535caf662e38ee2e9fb1c7c07739e41a99ee54df/workflows.jl#L899-L920" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>function animate_wing_iso_3d()
+    sim = wing_scene_3d(angle=30)
+
+    config = () -&gt; Config(:speed, algorithm=:iso, isovalue=1, isorange=0.875)
+    animation_path = joinpath(animations_dir, &quot;wing_speed_iso_3d.mp4&quot;)
+    run!(sim, steps=500)
+    animate!(
+        sim,
+        config();
+        steps=20_000,
+        show_every=50,
+        filename=animation_path,
+    )
+
+
+
+    figure_path = joinpath(media_dir, &quot;wing_speed_iso_3d.png&quot;)
+    fig = plot(sim, config())
+    typeof(fig)
+    Makie.save(figure_path, fig)
+    return sim
+end</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="three-waves" role="dialog" aria-modal="true" aria-labelledby="three-waves-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="three-waves-t">Three superimposed waves (2022).</h3>
+    <div class="popup-media"><img src="media/sims/triple.webp" alt="Animated 3D surface of three circular waves interfering"></div>
+    <p class="popup-code-h">The code that made it: <code>plot.py</code>, lines 8–61 · <a href="https://github.com/max-fatouros/math/blob/933d9f69ffee60c1488ab2c45c3b3fcf3f4e8274/superposition/plot.py#L8-L61" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>def make(function_list, frame_dir=&quot;frames&quot;,
+         frames=100, grid_points=20000, processes_count=6, bounds=20,
+         computational_divisions=3, dpi=500, amplitude=1, is_transparent=False):
+    x = np.linspace(-bounds, bounds, grid_points)
+    y = np.linspace(-bounds, bounds, grid_points)
+
+    # Ensure directory exists
+    os.makedirs(frame_dir, exist_ok=True)
+
+    # Work that will be split up into separate processes.
+    def multiprocess_func(process, frame_bunch):
+        # Generate one plot per frame
+        for frame in tqdm(frame_bunch, desc=f&quot;Process: {process}&quot;, position=1, leave=False):
+            # Initialize plot
+            fig = plt.figure()
+            ax = fig.add_subplot(projection=&#x27;3d&#x27;)
+            ax.set_zlim(0, 20 * amplitude)
+            # Let 0 &lt;= t &lt; 2*pi so that the gif loops perfectly
+            t = (2*np.pi / frames) * frame
+            if is_transparent:
+                plt.axis(&quot;off&quot;)
+                ax.grid(False)
+                ax.set_xticks([])
+                ax.set_yticks([])
+                ax.set_zticks([])
+
+            for xs in np.array_split(x, computational_divisions):
+                for ys in np.array_split(y, computational_divisions):
+                    X, Y = np.meshgrid(xs, ys, sparse=True)
+                    Z = amplitude * np.sum(np.array(
+                        [function(np.hypot(X - a, Y - b) - t) for function, a, b in function_list]
+                    ), axis=0)
+
+
+                    ax.plot_surface(X, Y, Z, cmap=plt.cm.YlGnBu_r)
+
+            plt.savefig(f&quot;{frame_dir}/{frame}.png&quot;, dpi=dpi, transparent=is_transparent)
+            # plt.show()
+            plt.close()
+
+    # Choose process count at top of file.
+    # Divide frames into bunches and distribute across cores.
+    frame_bunches = np.array_split(
+        np.arange(frames),
+        processes_count
+    )
+    processes = []
+    for process in range(processes_count):
+        p = multiprocessing.Process(target=multiprocess_func, args=(process, frame_bunches[process],))
+        processes.append(p)
+        p.start()
+
+    for process in processes:
+        process.join()</code></pre>
+  </div>
+</div>
+
+<div class="popup" id="ten-particles" role="dialog" aria-modal="true" aria-labelledby="ten-particles-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="ten-particles-t">Molecular dynamics of 10-particle molecules, from a computational physics exercise (2025).</h3>
+    <div class="popup-media narrow"><img src="media/sims/10-particle.webp" alt="Animated molecular dynamics simulation of 10-particle molecules moving in 3D"></div>
+    <p class="popup-code-h">The code is part of a course repository that isn't public.</p>
+  </div>
+</div>
+
+<div class="popup" id="logo-automaton" role="dialog" aria-modal="true" aria-labelledby="logo-automaton-title">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box lr-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <div class="lr-layout">
+      <div class="lr-side">
+  <h3 id="logo-automaton-title">Cellular automata of Media Lab Glyphs</h3>
+      <p>One fixed rule on a 15 × 15 grid that wraps at the edges. Each cell looks at its 3 × 3 block (512 possible patterns), and the rule says whether it is black or white next step. Every four steps the same spot shows the next glyph, and after step 16 it is back at the start.</p>
+      <div class="logo-zoom" data-seed='["000000000000000", "000000000000000", "000000000000000", "000000000000000", "000011110000000", "000000010000000", "000000010000000", "000010011110000", "000010000010000", "000010000010000", "000011110010000", "000000000000000", "000000000000000", "000000000000000", "000000000000000"]' data-rule="0x4bb984b352b218ca4dd5382db612c06e413366166a11f6de7aed8fe401d18e6c8647425289c6a6e14ec62bd65799ba1c13550d63a122353ea347ddba4ead4a00">
+        <div class="lz-left"><canvas width="330" height="330" aria-label="The automaton, one step at a time. Click a cell to follow it."></canvas><p class="lz-t"></p></div>
+        <div class="lz-right" aria-live="off"></div>
+      </div>
+      <div class="controls lz-controls"><button type="button" class="lz-play">Pause</button><span class="lz-hint">Click or drag to any cell to see how its next colour is decided.</span></div>
+      </div>
+      <div class="lr-main">
+      <p class="lz-swipe">Swipe sideways to see the whole table.</p>
+      <div class="lz-table">
+        <img src="projects/logo-automaton/rule-table.png" alt="All 512 three-by-three neighbourhoods, each with the colour it gives the centre cell next step; the 125 that never occur in the cycle are faded." loading="lazy">
+        <span class="lz-hl" aria-hidden="true"></span>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="popup" id="snake" role="dialog" aria-modal="true" aria-labelledby="snake-t">
+  <a class="popup-backdrop" href="#gallery" aria-label="Close"></a>
+  <div class="popup-box">
+    <a class="popup-close" href="#gallery" aria-label="Close">×</a>
+    <h3 id="snake-t">A snake game that runs in the terminal, built as a toy model to learn reinforcement learning with (2022).</h3>
+    <p>I built this game as a toy model to learn reinforcement learning with: each step takes an action and returns the board, a reward and whether the game is over. An apple is worth +20, and hitting a wall or yourself costs 100. It is drawn using only Unicode characters and <a href="https://en.wikipedia.org/wiki/ANSI_escape_code">ANSI escape codes</a>, with no graphics library. The original runs in a terminal; this is the same game rewritten for the browser, so you can play it here.</p>
+    <div class="snake-game" tabindex="0" role="application" aria-label="Snake. Press enter to start, then steer with the arrow keys or by swiping."><canvas></canvas><pre class="snake-art"></pre></div>
+    <div class="snake-bar lz-controls"><span class="lz-hint">Steer with the arrow keys, or swipe on a phone. Enter or a click starts a new game.</span><output class="snake-score"></output></div>
+    <p class="popup-code-h">The code that made it: <code>game.py</code>, lines 11–83 · <a href="https://github.com/max-fatouros/snake/blob/cc6fdc7b129afaa83f88de847a42c25d6178547c/game.py#L11-L83" target="_blank" rel="noopener">view on GitHub ↗</a></p>
+    <pre class="popup-code"><code>def render(board=None, file: str = None):
+    """
+    Render one frame of the game.
+    """
+    if file is not None:
+        boards = np.load(file)
+        for board in boards['arr_0']:
+            render(board=board)
+            time.sleep(0.1)
+
+    elif board is not None:
+        for i in range(len(board[0])):
+            print("\033[1A", end="")
+            print("\033[K", end="")
+
+        for i, row in enumerate(board):
+            for j, column in enumerate(row):
+                print(column.repr("string"), end='')
+            print()
+
+
+class Game:
+    def __init__(self, height, width):
+        logging.info("initializing Game")
+        self.board = Board(height, width)
+
+    def step(self, key=None, keys=[]):
+        """
+        Perform one step of the game.
+        :param key: Single key.
+        :param keys: list of keys.
+        :return: (observation, reward, terminated, truncated, info)
+        """
+
+        if keys is None:
+            keys = list()
+        observation = self.board
+        reward = 0
+        terminated = False
+        truncated = False
+        info = None
+
+        # TODO: Use either Key or Direction, not both.
+        if key is not None:
+            if key == Direction.UP:
+                keys.append(Key.up)
+            elif key == Direction.DOWN:
+                keys.append(Key.down)
+            elif key == Direction.LEFT:
+                keys.append(Key.left)
+            elif key == Direction.RIGHT:
+                keys.append(Key.right)
+
+        self.board.snake.move(keys=keys)
+        # reward -= 1
+        logging.debug(self.board.snake.head.data.pos)
+        logging.debug(self.board.available_spots())
+        logging.debug([(s.data, s.data.pos) for s in self.board.snake])
+        if tuple(self.board.snake.head.data.pos) not in self.board.available_spots():
+            # Snake hits border or itself.
+            truncated = True
+            reward -= 100
+        elif self.board.snake.head.data.pos == self.board.apple.pos:
+            # Snake eats apple.
+            self.board.snake.add(self.board.snake.tail.data.prev_pos)
+            self.board.apple = Apple(self.board)
+            reward += 20
+
+        logging.info(f"reward: {reward}")
+
+        observation = self.board
+
+        return observation, reward, terminated, truncated, info</code></pre>
+  </div>
+</div>
+
+<footer class="grid site-footer">
+  <div>© 2026 Max Fatouros</div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
